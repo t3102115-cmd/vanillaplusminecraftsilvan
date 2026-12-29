@@ -9,7 +9,7 @@ Needs Fabric Loader 0.20.1+ and Fabric API, on the server **and** on every clien
 - Or type `/dance <name>`, `/dance <name> me|pets|everyone`, `/dance stop`.
 - Every tamed animal within 16 blocks joins in, cats and dogs included. Four-legged animals stand up on their hind legs.
 - Moving, jumping, sneaking or getting hurt ends the dance. Griddy, Moonwalk, Running Man, Shuffle and Zombie Shuffle work while walking.
-- Every second each pet has a 0.1% chance to start dancing by itself.
+- Every second each pet has a 1% chance to start dancing by itself, so about once every 100 seconds.
 
 27 dances: Griddy, Floss, Citrus Shuffle, Loser Kick, Classic Groove, Robot, Fresh Swing, Hype Hop, Pony Ride, Air Guitar, Break Spin, Disco Point, Moonwalk, Macarena, Chicken Dance, Cossack Kick, Sprinkler, The Worm, Running Man, Shuffle, Bunny Hips, Zombie Shuffle, Can-Can, Dab, Paw Pop, Butt Wiggle, Zoomies.
 

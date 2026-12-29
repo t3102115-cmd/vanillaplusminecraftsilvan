@@ -21,8 +21,8 @@ public final class DanceManager {
 	/** How long pets dance when their owner is only watching. */
 	private static final int SOLO_PET_TICKS = 45 * 20;
 
-	/** Now and then a pet just feels like it: 0.1% every second. */
-	private static final float SPONTANEOUS_CHANCE = 0.001F;
+	/** Now and then a pet just feels like it: 1% every second, so about every 100 seconds. */
+	private static final float SPONTANEOUS_CHANCE = 0.01F;
 	private static final int SPONTANEOUS_TICKS = 12 * 20;
 
 	private DanceManager() {

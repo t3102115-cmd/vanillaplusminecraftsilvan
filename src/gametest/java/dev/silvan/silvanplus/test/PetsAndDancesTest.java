@@ -195,7 +195,7 @@ public class PetsAndDancesTest implements FabricClientGameTest {
 
 			return count;
 		});
-		check("pets dance by themselves in about 0.1% of all seconds: " + spontaneous + " of 100000", spontaneous > 60 && spontaneous < 145);
+		check("pets dance by themselves in about 1% of all seconds: " + spontaneous + " of 100000", spontaneous > 850 && spontaneous < 1150);
 		check("camera is back in first person", context.computeOnClient(client -> client.options.getCameraType().isFirstPerson()));
 		game.getServer().runCommand("kill @e[type=!player]");
 	}
