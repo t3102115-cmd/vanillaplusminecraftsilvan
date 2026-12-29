@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "silvanplus",
+	"version": "${version}",
+	"name": "Vanilla Plus Silvan",
+	"description": "Dancing players, dogs and cats with original 8-bit music, and almost every mob can be tamed.",
+	"authors": ["Silvan"],
+	"contact": { "sources": "https://github.com/t3102115-cmd/vanillaplusminecraftsilvan" },
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.silvan.silvanplus.SilvanPlus"],
+		"client": ["dev.silvan.silvanplus.client.SilvanPlusClient"]
+	},
+	"mixins": [
+		"silvanplus.mixins.json",
+		{ "config": "silvanplus.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

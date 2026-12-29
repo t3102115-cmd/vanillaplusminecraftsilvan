@@ -1,0 +1,299 @@
+{
+	"dance.griddy": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/griddy"
+			}
+		]
+	},
+	"dance.floss": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/floss"
+			}
+		]
+	},
+	"dance.citrus_shuffle": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/citrus_shuffle"
+			}
+		]
+	},
+	"dance.loser_kick": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/loser_kick"
+			}
+		]
+	},
+	"dance.classic_groove": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/classic_groove"
+			}
+		]
+	},
+	"dance.robot": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/robot"
+			}
+		]
+	},
+	"dance.fresh_swing": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/fresh_swing"
+			}
+		]
+	},
+	"dance.hype_hop": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/hype_hop"
+			}
+		]
+	},
+	"dance.pony_ride": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/pony_ride"
+			}
+		]
+	},
+	"dance.air_guitar": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/air_guitar"
+			}
+		]
+	},
+	"dance.break_spin": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/break_spin"
+			}
+		]
+	},
+	"dance.disco_point": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/disco_point"
+			}
+		]
+	},
+	"dance.moonwalk": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/moonwalk"
+			}
+		]
+	},
+	"dance.macarena": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/macarena"
+			}
+		]
+	},
+	"dance.chicken_dance": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/chicken_dance"
+			}
+		]
+	},
+	"dance.cossack_kick": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/cossack_kick"
+			}
+		]
+	},
+	"dance.sprinkler": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/sprinkler"
+			}
+		]
+	},
+	"dance.worm": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/worm"
+			}
+		]
+	},
+	"dance.running_man": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/running_man"
+			}
+		]
+	},
+	"dance.shuffle": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/shuffle"
+			}
+		]
+	},
+	"dance.bunny_hips": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/bunny_hips"
+			}
+		]
+	},
+	"dance.zombie_shuffle": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/zombie_shuffle"
+			}
+		]
+	},
+	"dance.can_can": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/can_can"
+			}
+		]
+	},
+	"dance.dab": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/dab"
+			}
+		]
+	},
+	"dance.67": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/67"
+			}
+		]
+	},
+	"dance.sigma": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/sigma"
+			}
+		]
+	},
+	"dance.mewing": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/mewing"
+			}
+		]
+	},
+	"dance.aura_farm": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/aura_farm"
+			}
+		]
+	},
+	"dance.jackpot": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/jackpot"
+			}
+		]
+	},
+	"dance.ballerina": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/ballerina"
+			}
+		]
+	},
+	"dance.paw_pop": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/paw_pop"
+			}
+		]
+	},
+	"dance.wiggle_butt": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/wiggle_butt"
+			}
+		]
+	},
+	"dance.zoomies": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/zoomies"
+			}
+		]
+	}
+}
