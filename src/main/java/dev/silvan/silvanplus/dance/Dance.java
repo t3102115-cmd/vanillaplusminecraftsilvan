@@ -42,6 +42,12 @@ public enum Dance implements StringRepresentable {
 	ZOMBIE_SHUFFLE("zombie_shuffle", 10, true),
 	CAN_CAN("can_can", 8, false),
 	DAB("dab", 9, false),
+	SIX_SEVEN("67", 10, false),
+	SIGMA("sigma", 9, false),
+	MEWING("mewing", 12, false),
+	AURA_FARM("aura_farm", 11, false),
+	JACKPOT("jackpot", 8, false),
+	BALLERINA("ballerina", 10, false),
 	PAW_POP("paw_pop", 10, false),
 	WIGGLE_BUTT("wiggle_butt", 9, false),
 	ZOOMIES("zoomies", 7, false);

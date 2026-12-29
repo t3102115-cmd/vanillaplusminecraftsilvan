@@ -22,7 +22,9 @@ public final class DanceManager {
 	private static final int SOLO_PET_TICKS = 45 * 20;
 
 	/** Now and then a pet just feels like it: 1% every second, so about every 100 seconds. */
-	private static final float SPONTANEOUS_CHANCE = 0.01F;
+	public static final float SPONTANEOUS_CHANCE = 0.01F;
+	/** Only changed by tests, which cannot use surprises. */
+	public static float spontaneousChance = SPONTANEOUS_CHANCE;
 	private static final int SPONTANEOUS_TICKS = 12 * 20;
 
 	private DanceManager() {
@@ -66,7 +68,7 @@ public final class DanceManager {
 
 	/** Called once a second for every pet that has nothing better to do. */
 	public static void maybeDance(final ServerLevel level, final Mob pet) {
-		if (pet.getRandom().nextFloat() < SPONTANEOUS_CHANCE && !pet.isPassenger() && !pet.isVehicle() && !pet.isSleeping() && pet.getTarget() == null) {
+		if (pet.getRandom().nextFloat() < spontaneousChance && !pet.isPassenger() && !pet.isVehicle() && !pet.isSleeping() && pet.getTarget() == null && !(Pets.ownerOf(pet) instanceof LivingEntity owner && isFighting(owner))) {
 			Dance[] all = Dance.values();
 			long now = level.getGameTime();
 			pet.setAttached(ModAttachments.DANCE, new DanceState(all[pet.getRandom().nextInt(all.length)], now, now + SPONTANEOUS_TICKS));
@@ -104,6 +106,10 @@ public final class DanceManager {
 		}
 	}
 
+	private static boolean isFighting(final LivingEntity entity) {
+		return entity.getLastHurtByMob() != null && entity.tickCount - entity.getLastHurtByMobTimestamp() < 60;
+	}
+
 	/** @return true while the mob is dancing and should do nothing else */
 	public static boolean tickPet(final ServerLevel level, final Mob mob) {
 		DanceState state = get(mob);
@@ -111,10 +117,16 @@ public final class DanceManager {
 			return false;
 		}
 
-		boolean over = state.end() != DanceState.UNTIL_STOPPED && level.getGameTime() >= state.end();
-		if (state.end() == DanceState.UNTIL_STOPPED && Pets.ownerOf(mob) instanceof LivingEntity owner) {
-			DanceState leading = get(owner);
-			over = leading == null || leading.start() != state.start();
+		boolean withOwner = state.end() == DanceState.UNTIL_STOPPED;
+		boolean over = !withOwner && level.getGameTime() >= state.end();
+		if (Pets.ownerOf(mob) instanceof LivingEntity owner) {
+			if (withOwner) {
+				DanceState leading = get(owner);
+				over = leading == null || leading.start() != state.start();
+			} else {
+				// Duty calls: the owner is leaving or in a fight.
+				over |= Pets.wantsToFollow(mob) && !mob.closerThan(owner, PET_RANGE) || isFighting(owner);
+			}
 		}
 
 		if (over || mob.isPassenger() || mob.isVehicle()) {

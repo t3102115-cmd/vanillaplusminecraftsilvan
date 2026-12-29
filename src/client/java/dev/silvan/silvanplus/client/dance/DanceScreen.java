@@ -26,7 +26,7 @@ import org.joml.Vector3f;
 /** Pick a dance and who joins in. Hovering a dance shows it on the player and on the closest pet. */
 public class DanceScreen extends Screen {
 	private static final int COLUMNS = 3;
-	private static final int BUTTON_HEIGHT = 17;
+	private static final int BUTTON_HEIGHT = 15;
 	private static final int GAP = 2;
 	private static final int PREVIEW_WIDTH = 100;
 

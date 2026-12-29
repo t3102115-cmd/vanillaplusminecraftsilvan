@@ -37,6 +37,12 @@ final class Choreography {
 			case ZOMBIE_SHUFFLE -> zombieShuffle(p, beat);
 			case CAN_CAN -> canCan(p, beat);
 			case DAB -> dab(p, beat);
+			case SIX_SEVEN -> sixSeven(p, beat);
+			case SIGMA -> sigma(p, beat);
+			case MEWING -> mewing(p, beat);
+			case AURA_FARM -> auraFarm(p, beat);
+			case JACKPOT -> jackpot(p, beat);
+			case BALLERINA -> ballerina(p, beat);
 			case PAW_POP -> pawPop(p, beat);
 			case WIGGLE_BUTT -> wiggleButt(p, beat);
 			case ZOOMIES -> zoomies(p, beat);
@@ -573,6 +579,130 @@ final class Choreography {
 		float swing = 30.0F + 24.0F * bounce;
 		front.set(lerp(hit, swing, 112.0F), lerp(hit, 12.0F, 0.0F), 58.0F * hit);
 		away.set(lerp(hit, swing, 20.0F), lerp(hit, 12.0F, 122.0F), 0.0F);
+	}
+
+	/** Both hands out in front, weighing up and down against each other. Six... seven! */
+	private static void sixSeven(final DancePose p, final float beat) {
+		float phrase = mod(beat, 16.0F);
+		float wild = window(phrase, 11.8F, 16.0F, 0.4F);
+		float weigh = snap(beat * (phrase >= 12.0F ? 1.0F : 0.5F), 0.5F);
+		float reach = 30.0F + 14.0F * wild;
+		p.armR.set(78.0F + reach * weigh, 14.0F, 4.0F);
+		p.armL.set(78.0F - reach * weigh, 14.0F, 4.0F);
+		p.torsoRoll = 5.0F * weigh;
+		p.hipX = 1.0F * weigh;
+		p.hipY = -1.0F - 0.9F * bump(mod(beat, 1.0F));
+		p.jump = 1.6F * wild * bump(mod(beat, 1.0F));
+		p.headRoll = -9.0F * weigh;
+		p.headPitch = -4.0F + 5.0F * bump(mod(beat, 1.0F));
+		p.footR.x = 1.0F;
+		p.footL.x = 1.0F;
+	}
+
+	/** Stroking the chin, a slow look over folded arms, a flex, and walking off the applause. */
+	private static void sigma(final DancePose p, final float beat) {
+		float phrase = mod(beat, 16.0F);
+		float nod = bump(mod(beat, 2.0F) / 2.0F);
+		float chin = window(phrase, 0.0F, 5.0F, 0.6F);
+		float folded = window(phrase, 4.6F, 10.0F, 0.6F);
+		float flex = window(phrase, 9.6F, 16.0F, 0.6F);
+		float pump = bump(mod(beat, 1.0F));
+		float stroke = 6.0F * sin(beat);
+		p.hipY = -0.4F - 0.5F * nod;
+		p.footR.x = 1.6F;
+		p.footL.x = 1.6F;
+		p.torsoPitch = -6.0F;
+		p.torsoYaw = 14.0F * folded * sin(phrase / 8.0F);
+		p.headYaw = -24.0F * chin + 38.0F * folded * sin((phrase - 4.6F) / 5.4F);
+		p.headPitch = 7.0F * nod - 6.0F * flex;
+		p.headRoll = 6.0F * chin;
+		p.armR.set(8.0F + (118.0F + stroke) * chin + 66.0F * folded + 8.0F * flex * pump, 6.0F + (92.0F + 24.0F * pump) * flex, 34.0F * chin + 56.0F * folded);
+		p.armL.set(8.0F + 52.0F * chin + 54.0F * folded + 8.0F * flex * pump, 6.0F + (92.0F + 24.0F * pump) * flex, 58.0F * chin + 56.0F * folded);
+	}
+
+	/** Finger on the lips, then along the jaw while the head turns to show it off. */
+	private static void mewing(final DancePose p, final float beat) {
+		float phrase = mod(beat, 16.0F);
+		boolean mirrored = phrase >= 8.0F;
+		float count = mod(phrase, 8.0F);
+		float side = mirrored ? -1.0F : 1.0F;
+		float shush = window(count, 0.0F, 3.4F, 0.5F);
+		float trace = ease(clamp01((count - 3.0F) / 1.6F)) * (1.0F - ease(clamp01((count - 7.4F) / 0.6F)));
+		float up = Math.max(shush, trace);
+		DancePose.Limb hand = mirrored ? p.armL : p.armR;
+		DancePose.Limb other = mirrored ? p.armR : p.armL;
+		// The fingertip runs from the chin back to the ear
+		float ear = ease(clamp01((count - 4.4F) / 2.0F));
+		hand.set(10.0F + 118.0F * up + 14.0F * trace, 4.0F * (1.0F - trace), 42.0F * Math.max(shush, trace) - 24.0F * ear * trace);
+		other.set(6.0F, 10.0F, 0.0F);
+		p.headYaw = side * 48.0F * trace;
+		p.headPitch = -14.0F * trace + 4.0F * shush * bump(mod(beat, 1.0F));
+		p.torsoYaw = side * 12.0F * trace;
+		p.hipX = 1.0F * sin(beat / 4.0F);
+		p.hipY = -0.5F - 0.5F * bump(mod(beat, 1.0F));
+	}
+
+	/** Effortless: knees bobbing, hands rolling, and one arm at a time gliding out to the side. */
+	private static void auraFarm(final DancePose p, final float beat) {
+		float phrase = mod(beat, 8.0F);
+		float glideR = window(phrase, 1.8F, 4.2F, 0.7F);
+		float glideL = window(phrase, 5.8F, 8.0F, 0.7F);
+		float roll = beat * TAU;
+		p.hipY = -1.8F - 1.0F * bump(mod(beat, 1.0F));
+		p.hipX = 1.8F * sin(beat / 4.0F);
+		p.torsoRoll = 6.0F * sin(beat / 4.0F);
+		p.torsoYaw = 16.0F * (glideL - glideR);
+		p.torsoPitch = -5.0F;
+		p.headYaw = 30.0F * (glideL - glideR);
+		p.headPitch = -5.0F;
+		p.armR.set(lerp(glideR, 66.0F + 16.0F * (float)Math.sin(roll), 46.0F), 62.0F * glideR + 8.0F * glideR * sin(beat), 38.0F * (1.0F - glideR));
+		p.armL.set(lerp(glideL, 66.0F - 16.0F * (float)Math.sin(roll), 46.0F), 62.0F * glideL + 8.0F * glideL * sin(beat), 38.0F * (1.0F - glideL));
+		p.footR.x = 1.8F;
+		p.footL.x = 1.8F;
+	}
+
+	/** The celebration of someone who just won everything: hopping, arms flying up in turn. */
+	private static void jackpot(final DancePose p, final float beat) {
+		float phrase = mod(beat, 16.0F);
+		float swing = snap(beat / 2.0F, 0.5F);
+		float hop = bump(mod(beat, 1.0F));
+		boolean right = mod(beat, 2.0F) < 1.0F;
+		float side = phrase < 8.0F ? 1.0F : -1.0F;
+		p.jump = 1.7F * hop;
+		p.hipY = -1.6F;
+		p.hipZ = 1.4F * hop;
+		p.torsoYaw = side * 26.0F;
+		p.torsoPitch = -8.0F + 10.0F * hop;
+		p.headYaw = side * -10.0F;
+		p.headRoll = 10.0F * swing;
+		p.armR.set(96.0F + 66.0F * swing, 14.0F, 10.0F);
+		p.armL.set(96.0F - 66.0F * swing, 14.0F, 10.0F);
+		(right ? p.footR : p.footL).set(1.4F, 3.0F * hop, 2.4F * hop);
+		(right ? p.footL : p.footR).set(1.4F, 0.0F, 0.0F);
+	}
+
+	/** Tiptoes, arms in a ring overhead, pirouettes and one graceful long leg. */
+	private static void ballerina(final DancePose p, final float beat) {
+		float phrase = mod(beat, 16.0F);
+		float spin = window(phrase, 7.0F, 12.0F, 0.6F);
+		float leg = window(phrase, 12.0F, 16.0F, 0.8F);
+		float tiptoe = Math.abs(sin(beat / 2.0F));
+		float stand = 1.0F - Math.max(spin, leg);
+		boolean right = mod(beat, 2.0F) < 1.0F;
+		p.jump = 1.1F * tiptoe * stand + 1.0F * spin;
+		(right ? p.footR : p.footL).set(1.6F * stand, 1.8F * tiptoe * stand, 0.0F);
+		p.yaw = 1080.0F * ease(clamp01((phrase - 7.2F) / 4.6F));
+		p.footL.x += 3.6F * spin;
+		p.footL.y += 5.0F * spin;
+		p.footL.z += -9.0F * leg;
+		p.footL.y += 6.5F * leg;
+		p.torsoPitch = 18.0F * leg;
+		p.torsoRoll = 6.0F * sin(beat / 4.0F) * stand;
+		p.headRoll = 7.0F * sin(beat / 4.0F) * stand;
+		p.headPitch = -8.0F;
+		float open = 0.5F + 0.5F * sin(beat / 8.0F);
+		p.armR.set(lerp(leg, 160.0F, 104.0F), lerp(leg, 10.0F + 26.0F * open * stand, 6.0F), 16.0F * (1.0F - leg));
+		p.armL.set(lerp(leg, 160.0F, 24.0F), lerp(leg, 10.0F + 26.0F * open * stand, 70.0F), 16.0F * (1.0F - leg));
 	}
 
 	/** Cat and dog favourite: paws up, popping left and right. */

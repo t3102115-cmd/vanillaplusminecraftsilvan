@@ -11,10 +11,10 @@ Needs Fabric Loader 0.20.1+ and Fabric API, on the server **and** on every clien
 - Moving, jumping, sneaking or getting hurt ends the dance. Griddy, Moonwalk, Running Man, Shuffle and Zombie Shuffle work while walking.
 - Every second each pet has a 1% chance to start dancing by itself, so about once every 100 seconds.
 
-27 dances: Griddy, Floss, Citrus Shuffle, Loser Kick, Classic Groove, Robot, Fresh Swing, Hype Hop, Pony Ride, Air Guitar, Break Spin, Disco Point, Moonwalk, Macarena, Chicken Dance, Cossack Kick, Sprinkler, The Worm, Running Man, Shuffle, Bunny Hips, Zombie Shuffle, Can-Can, Dab, Paw Pop, Butt Wiggle, Zoomies.
+33 dances: Griddy, Floss, Citrus Shuffle, Loser Kick, Classic Groove, Robot, Fresh Swing, Hype Hop, Pony Ride, Air Guitar, Break Spin, Disco Point, Moonwalk, Macarena, Chicken Dance, Cossack Kick, Sprinkler, The Worm, Running Man, Shuffle, Bunny Hips, Zombie Shuffle, Can-Can, Dab, 67, Sigma, Mewing, Aura Farm, Jackpot, Ballerina, Paw Pop, Butt Wiggle, Zoomies.
 
 Each one has its own 8-bit tune with a "singing" chip voice. The tunes only share the mood of the famous songs, the melodies are new.
-Can-Can (Offenbach, 1858) and Cossack Kick (Russian folk song) use the real themes, which are in the public domain.
+Can-Can (Offenbach, 1858) and Cossack Kick (Russian folk song) use the real themes, and Ballerina starts with the Sugar Plum Fairy (Tchaikovsky, 1892). Those are in the public domain.
 To use your own music, make a resource pack with `assets/silvanplus/sounds/dance/<name>.ogg` (mono).
 
 ## Taming

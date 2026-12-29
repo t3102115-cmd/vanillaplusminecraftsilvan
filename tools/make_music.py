@@ -1,6 +1,6 @@
 """Composes and renders the dance music: python3 tools/make_music.py [track ...]
 
-Every tune is original, except for two that are old enough to belong to everybody (Can-Can and Cossack Kick). Only the mood of each dance (tempo, groove, major or minor) is a reference, no melody
+Every tune is original, except for three that are old enough to belong to everybody (Can-Can, Cossack Kick, start of Ballerina). Only the mood of each dance (tempo, groove, major or minor) is a reference, no melody
 is quoted. The sound is that of an 8-bit console with a few expansion chips: pulse, triangle and noise channels, a
 small band of sampled-sounding instruments, volume in 16 steps, 60 updates a second. The melody is carried by a
 "singer": a synthetic voice humming vowels, no words. Needs numpy and ffmpeg.
@@ -166,6 +166,36 @@ TRACKS = {
         "0:.5 0:.5 r:.5 7:1 r:.5 4:.5 2:.5 | 0:.5 0:.5 r:.5 6:1 r:.5 4:.5 3:.5 | 2:.5 2:.5 r:.5 7:1 r:.5 5:.5 4:.5 | 3:.5 3:.5 r:.5 8:1 r:.5 6:.5 3:.5",
         "9:.5 r:.5 7:.5 5:.5 r:1 2:1 | 7:.5 r:.5 5:.5 9:.5 r:1 5:1 | 4:.25 5:.25 4:.25 2:.25 0:.5 r:.5 7:1 r:1 | 8:.5 6:.5 4:.5 1:.5 4:1 r:1",
         "r.....r.o...r.f.", "K.hhh.hhS.hkhhhh", "stab", 0.25),
+    # Dark trap bounce, two notes tossed back and forth.
+    "67": Track(10, 53, "minor", [0, 0, 5, 4, 3, 5, 6, 4],
+        "4:.5 5:.5 r:1 4:.5 5:.5 r:1 | 4:.5 4:.25 4:.25 5:.5 4:.5 2:1 r:1 | 2:.5 5:.5 r:1 2:.5 5:.5 r:1 | 3:.5 3:.25 3:.25 1:.5 3:.5 4:1 r:1",
+        "7:1 5:.5 3:.5 5:1 r:1 | 7:.5 5:.5 4:.5 2:.5 5:1 r:1 | 8:1 6:.5 5:.5 3:1 r:1 | 4:.5 5:.5 r:.5 4:.5 5:.5 r:.5 8:1",
+        "r.....r...r.o...", "K.h.h.hkS.h.hkh.", "stab", 0.25),
+    # Night drive: cowbell riff over a growling bass.
+    "sigma": Track(9, 49, "minor", [0, 0, 5, 4, 3, 5, 0, 4],
+        "0:.5 0:.25 2:.25 r:.5 4:.5 3:.5 2:.5 0:.5 r:.5 | 0:.5 0:.25 2:.25 r:.5 6:.5 4:.5 3:.5 2:.5 r:.5 | 5:.5 5:.25 4:.25 r:.5 2:.5 4:.5 5:.5 2:1 | 1:.5 1:.25 3:.25 r:.5 4:.5 3:.5 1:.5 4,:1",
+        "7:.75 7:.25 5:.5 3:.5 5:1 r:1 | 7:.75 7:.25 9:.5 7:.5 5:1 r:1 | 4:.25 r:.25 4:.25 r:.25 7:.5 4:.5 2:.5 4:.5 0:1 | 8:.5 6:.5 4:.5 3:.5 1:1 4:1",
+        "r..r..r.r..r..o.", "K..hS..kK.khS.hh", "power", 0.25),
+    # Quiet and smug.
+    "mewing": Track(12, 57, "dorian", [0, 3, 0, 4, 5, 3, 6, 4],
+        "0:.5 r:.5 2:.5 4:.5 r:1 6:.5 4:.5 | 3:.5 r:.5 5:.5 3:.5 r:1 2:.5 3:.5 | 4:.5 r:.5 2:.5 0:.5 r:1 2:.5 4:.5 | 1:1 4:.5 3:.5 1:1 r:1",
+        "7:1.5 5:.5 3:1 r:1 | 5:1.5 3:.5 0:1 r:1 | 6:.5 8:.5 6:.5 5:.5 3:1 r:1 | 4:.5 3:.5 1:.5 3:.5 4:1 r:1",
+        "r..f..o.r..t..f.", "k..hs..hk.khs..h", "stab", 0.125, swing=0.12),
+    # Calm river, unbothered.
+    "aura_farm": Track(11, 55, "minor", [5, 6, 0, 0, 3, 6, 5, 4],
+        "2:.75 4:.75 5:.5 4:1 2:1 | 3:.75 4:.75 6:.5 3:1 1:1 | 4:.75 2:.75 0:.5 2:1 4:1 | 4:.5 3:.5 2:.5 0:.5 0:1 r:1",
+        "7:1 5:.5 7:.5 5:1 3:1 | 8:1 6:.5 5:.5 3:1 1:1 | 7:1 5:.5 4:.5 2:1 0:1 | 1:.5 3:.5 4:.5 6:.5 8:1 r:1",
+        "r..r..o...r.r.f.", "K.hkS.h.h.kkS.hh", "arp", 0.125),
+    # Everything flashes, everybody wins.
+    "jackpot": Track(8, 57, "major", [5, 3, 0, 4, 3, 4, 5, 4],
+        "7:.5 r:.25 7:.25 5:.5 7:.5 9:1 7:1 | 7:.5 r:.25 7:.25 5:.5 3:.5 5:1 3:1 | 4:.5 r:.25 4:.25 2:.5 4:.5 7:1 4:1 | 6:.5 5:.5 4:.5 1:.5 4:1 r:1",
+        "10:1 9:.5 7:.5 5:1 7:1 | 8:1 6:.5 8:.5 11:1 8:1 | 9:.5 7:.5 5:.5 7:.5 9:.5 7:.5 12:1 | 11:.5 8:.5 6:.5 8:.5 4:1 r:1",
+        "r.r.r.r.r.r.r.r.", "K.h.K.hkK.h.K.kS", "off", 0.5),
+    # Opens with Tchaikovsky's "Dance of the Sugar Plum Fairy" (1892, public domain), the answers are new.
+    "ballerina": Track(10, 64, "minor", [0, 3, 0, 4, 5, 3, 0, 4],
+        "2:.25 0:.25 2:.5 1:.5 6,+:.5 0:.5 6,:.25 6,:.25 6,:.5 5,+:.25 5,+:.25 | 5,+:.5 5,:.25 5,:.25 5,:.5 4,:.25 0:.25 5,:.25 0:.25 4,:1.5 | 4:.25 2:.25 4:.5 2:.5 0:.5 2:.5 4:.25 4:.25 7:1 | 6:.5 4:.25 3:.25 1:.5 3:.5 4,:1 r:1",
+        "7:1 5:.5 4:.5 2:1 5:1 | 3:1 5:.5 7:.5 5:1 3:1 | 2:.5 4:.5 7:.5 4:.5 2:.5 4:.5 0:1 | 1:.5 3:.5 4:.5 6:.5 4:1 r:1",
+        "r...f...r...f...", "k...h...k...h.h.", "arp", 0.125),
     # Cute, tiptoeing, made for paws.
     "paw_pop": Track(10, 67, "penta", [0, 5, 3, 4, 3, 2, 1, 4],
         "0:.5 r:.5 2:.5 r:.5 4:.25 3:.25 2:.5 0:1 | 4,:.5 r:.5 0:.5 r:.5 2:.25 1:.25 0:.5 4,:1 | 3,:.5 r:.5 0:.5 r:.5 1:.25 2:.25 3:.5 4:1 | 3:.5 2:.5 1:.5 r:.5 1:1 r:1",
@@ -210,9 +240,49 @@ BAND = {
     "zombie_shuffle": ("organ", "marimba", True, "bell", "ouoo"),
     "can_can": ("brass", "marimba", True, "tamb", "aeaa"),
     "dab": ("brass", "marimba", True, "clap", "oaoe"),
+    "67": ("brass", "marimba", True, "clap", "iee"),
+    "sigma": ("guitar", "brass", True, "clap", "oaoa"),
+    "mewing": ("guitar", "marimba", False, "snap", "uouo"),
+    "aura_farm": ("marimba", "guitar", True, "clap", "oaou"),
+    "jackpot": ("brass", "marimba", True, "clap", "aeia"),
+    "ballerina": ("marimba", "organ", True, "tamb", "uouo"),
     "paw_pop": ("marimba", "guitar", False, "bell", "oueu"),
     "wiggle_butt": ("guitar", "marimba", False, "bell", "ueuo"),
     "zoomies": ("guitar", "marimba", True, "tamb", "aeio"),
+}
+
+# What makes a genre recognisable. bass: kind of bass, lead: instrument on the melody (the voice sings if missing),
+# double: instrument supporting the voice, perc: extra percussion, shout: beats of a bar where the crowd yells "hey".
+STYLE = {
+    "griddy": dict(bass="808", perc=("rolls",), double="marimba"),
+    "67": dict(bass="808", perc=("rolls",), shout=(1.5, 3.5)),
+    "dab": dict(bass="808", perc=("rolls",), shout=(1,)),
+    "aura_farm": dict(bass="808", perc=("rolls", "snap")),
+    "mewing": dict(bass="808", perc=("snap",)),
+    "hype_hop": dict(bass="808", shout=(1, 3)),
+    "sigma": dict(bass="growl", lead="cowbell", perc=("rolls",)),
+    "moonwalk": dict(bass="slap", perc=("snap", "shaker")),
+    "zombie_shuffle": dict(bass="slap", perc=("shaker",), double="brass"),
+    "classic_groove": dict(bass="slap", perc=("shaker",), double="brass"),
+    "sprinkler": dict(bass="slap", perc=("conga",)),
+    "floss": dict(bass="slap", perc=("snap",)),
+    "fresh_swing": dict(bass="slap", perc=("snap",), double="brass"),
+    "macarena": dict(bass="slap", perc=("conga", "shaker"), shout=(3.5,)),
+    "disco_point": dict(bass="slap", perc=("shaker",), double="strings"),
+    "pony_ride": dict(bass="growl", double="supersaw", shout=(1.5, 3.5)),
+    "shuffle": dict(bass="growl", double="supersaw", perc=("shaker",)),
+    "running_man": dict(bass="growl", double="supersaw", shout=(3,)),
+    "bunny_hips": dict(bass="growl", double="supersaw", perc=("shaker",)),
+    "jackpot": dict(bass="growl", double="supersaw", shout=(1, 3)),
+    "break_spin": dict(bass="growl", perc=("conga",)),
+    "robot": dict(bass="growl", double="cowbell"),
+    "air_guitar": dict(bass="growl", double="guitar"),
+    "cossack_kick": dict(shout=(3.5,), double="organ"),
+    "chicken_dance": dict(double="brass"),
+    "loser_kick": dict(double="brass"),
+    "ballerina": dict(lead="noteblock", double="marimba"),
+    "worm": dict(bass="slap", perc=("conga",)),
+    "wiggle_butt": dict(bass="slap", perc=("conga",)),
 }
 
 # Resonances of the vocal tract in Hz with their strength
@@ -242,8 +312,9 @@ def parse(melody):
         name, length = token.split(":")
         length = float(length)
         if name != "r":
-            octave = name.count("'") - name.count(",")
-            notes.append((beat, length, int(name.strip("',")), octave))
+            # ' and , are octaves, + is a semitone up
+            octave = name.count("'") - name.count(",") + name.count("+") / 12
+            notes.append((beat, length, int(name.rstrip("',+")), octave))
         beat += length
     if abs(beat - 16) > 1e-6:
         raise ValueError(f"melody is {beat} beats long, not 16: {melody}")
@@ -344,6 +415,10 @@ class Song:
                 out += (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / 0.08) + 0.35 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t / 0.012)) * np.exp(-t / 0.22)
             elif name == "marimba":
                 out += (np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t / 0.03)) * np.exp(-t / 0.13)
+            elif name == "cowbell":
+                out += 0.5 * (np.sign(np.sin(2 * np.pi * f * t)) + np.sign(np.sin(2 * np.pi * 1.48 * f * t)) * 0.7) * (0.75 * np.exp(-t / 0.05) + 0.25 * np.exp(-t / 0.3))
+            elif name == "supersaw":
+                out += sum((f * d * t + d * 37) % 1 - 0.5 for d in (0.99, 0.996, 1.0, 1.005, 1.011)) * 0.5 * np.minimum(1, t / 0.006)
             elif name == "organ":
                 out += 0.45 * sum(g * np.sign(np.sin(2 * np.pi * f * m * t)) for m, g in ((1, 1), (2, 0.5), (3, 0.25))) * np.minimum(1, t / 0.008)
             elif name == "strings":
@@ -352,6 +427,51 @@ class Song:
             out *= np.minimum(1, t / 0.18) * np.minimum(1, (seconds - t) / 0.12)
         out *= np.minimum(1, (n - np.arange(n)) / (0.006 * RATE * OVER))
         return np.round(out / len(notes) ** 0.6 * 15) / 15
+
+    def bass(self, name, midi, seconds, previous):
+        """previous: the note before, the 808 slides over from it."""
+        if name is None:
+            return self.triangle(midi, seconds, 5) * 0.42
+        n = int(seconds * RATE * OVER)
+        t = np.arange(n) / (RATE * OVER)
+        slide = 0 if previous is None or name != "808" else np.clip(previous - midi, -12, 12)
+        phase = np.cumsum(hz(midi + slide * np.exp(-t / 0.03) + (10 * np.exp(-t / 0.012) if name == "808" else 0))) / (RATE * OVER)
+        if name == "808":
+            out = np.tanh(2.4 * np.sin(2 * np.pi * phase) * np.exp(-t / 0.5)) * 0.42
+        elif name == "slap":
+            out = (np.where(phase % 1 < 0.3, 0.7, -0.3) * np.exp(-t / 0.05) + 0.75 * (1 - 4 * np.abs(phase % 1 - 0.5)) * np.exp(-t / 0.3)) * 0.42
+        else:
+            # Growl: a saw with its octave, opening quickly
+            out = ((phase % 1 - 0.5) + 0.5 * (phase * 1.006 % 1 - 0.5) + 0.8 * np.sin(2 * np.pi * phase)) * (0.5 + 0.5 * np.exp(-t / 0.09)) * 0.36
+        out = np.round(out * 40) / 40
+        return out * np.minimum(1, t / 0.002) * np.minimum(1, (seconds - t) / 0.008)
+
+    def shout(self, beat, chord):
+        """The crowd: three short voices with a breath in front."""
+        self.add(beat, self.noise(0.05, 7000, 0.02), 0.09)
+        for note in self.triad(chord, 55):
+            self.add(beat, self.voice(note, 0.17, "e", note + 5), 0.11)
+
+    def genre_bar(self, bar, chord, style):
+        """Percussion and shouts typical for the kind of music."""
+        start, perc = bar * 4, style.get("perc", ())
+        if "rolls" in perc:
+            # Trap hats: triplets or thirty-seconds at the end of every other half bar
+            steps = 6 if bar % 2 == 0 else 8
+            for i in range(steps):
+                self.add(start + (3 if bar % 2 == 0 else 1) + i / steps, self.noise(0.025, 22000, 0.01), 0.035 + 0.03 * i / steps)
+        if "snap" in perc:
+            for beat in (1, 3):
+                self.add(start + beat, self.noise(0.05, 5000, 0.012), 0.16)
+                self.add(start + beat, self.triangle(86, 0.03, 4), 0.12)
+        if "shaker" in perc:
+            for i in range(16):
+                self.add(start + i / 4, self.noise(0.04, 18000, 0.018), (0.045, 0.02, 0.032, 0.02)[i % 4])
+        if "conga" in perc:
+            for beat, note in ((0.5, 62), (0.75, 62), (1.5, 57), (2.5, 62), (3, 57), (3.25, 57), (3.5, 62)):
+                self.add(start + beat, self.triangle(note, 0.09, 4), 0.2)
+        for beat in style.get("shout", ()):
+            self.shout(start + beat, chord)
 
     def percussion(self, name, beat, level=1.0):
         if name == "clap":
@@ -415,8 +535,8 @@ class Song:
             if hit == "o":
                 self.hat(beat, True)
 
-    def bass_bar(self, bar, chord):
-        track, pattern = self.track, self.track.bass
+    def bass_bar(self, bar, chord, kind):
+        track, pattern, previous = self.track, self.track.bass, None
         for i, step in enumerate(pattern):
             if step in ".-":
                 continue
@@ -427,7 +547,10 @@ class Song:
             midi = track.key + pitch(track.chord_scale, degree)
             while midi - (12 if step == "o" else 0) >= 48:
                 midi -= 12
-            self.add(bar * 4 + i / 4, self.triangle(midi, length / 4 * self.beat * 0.88, 5), 0.42)
+            # An 808 rings until the next hit
+            hold = next((k for k in range(1, 16 - i) if pattern[i + k] not in ".-"), 16 - i) if kind == "808" else length
+            self.add(bar * 4 + i / 4, self.bass(kind, midi, hold / 4 * self.beat * (0.97 if kind == "808" else 0.88), previous), 1.0)
+            previous = midi
 
     def triad(self, chord, low):
         """The chord as three midi notes with its root in the octave above low."""
@@ -483,6 +606,7 @@ class Song:
     def render(self, name):
         track = self.track
         chord_instrument, answer_instrument, strings, extra, vowels = BAND[name]
+        style = STYLE.get(name, {})
         first, second = self.melody(track.a, VOICE_CENTER), self.melody(track.b, VOICE_CENTER + 1)
         # Verse, verse with a second singer, chorus with a choir, verse with the whole band and a fill back into the start
         for part, (notes, chords) in enumerate(((first, track.chords[:4]), (first, track.chords[:4]), (second, track.chords[4:]), (first, track.chords[:4]))):
@@ -490,7 +614,9 @@ class Song:
             for i, chord in enumerate(chords):
                 bar = part * 4 + i
                 self.drum_bar(bar, track.drums, i == 3 and part in (1, 3))
-                self.bass_bar(bar, chord)
+                self.bass_bar(bar, chord, style.get("bass"))
+                if part > 0:
+                    self.genre_bar(bar, chord, style)
                 self.comp_bar(bar, chord, 0.8 if part == 0 else 1.0, chord_instrument)
                 if strings and part > 0:
                     self.add(bar * 4, self.instrument("strings", self.triad(chord, 53), 4 * self.beat), 0.085)
@@ -498,13 +624,22 @@ class Song:
                     for note in self.triad(chord, 50):
                         self.add(bar * 4, self.voice(note, 3.8 * self.beat, "a" if i % 2 == 0 else "o", None, True), 0.055)
                 if part > 0:
-                    for beat in {"clap": (1, 3), "bell": (0, 0.75, 1.5, 2.5, 3), "tamb": (0.5, 1, 1.5, 2.5, 3, 3.5)}[extra]:
+                    for beat in {"clap": (1, 3), "snap": (), "bell": (0, 0.75, 1.5, 2.5, 3), "tamb": (0.5, 1, 1.5, 2.5, 3, 3.5)}[extra]:
                         self.percussion(extra, bar * 4 + beat)
-            self.sing(start, notes, vowels, 0.30)
+            if "lead" in style:
+                for beat, length, midi in notes:
+                    self.add(start + beat, self.instrument(style["lead"], [midi], max(0.3, length * self.beat)), 0.27)
+                if part == 2:
+                    self.sing(start, [(b, n, m - 12) for b, n, m in notes], vowels, 0.13)
+            else:
+                self.sing(start, notes, vowels, 0.30)
+            if "double" in style and part in (2, 3):
+                for beat, length, midi in notes:
+                    self.add(start + beat, self.instrument(style["double"], [midi], length * self.beat * 0.9), 0.11)
             for beat, length, midi in notes:
                 self.add(start + beat, self.instrument("noteblock", [midi], min(0.6, max(0.25, length * self.beat))), 0.12)
             self.answer(start, notes, chords, answer_instrument, 0.17)
-            if part in (1, 3):
+            if part in (1, 3) and "lead" not in style:
                 # Second singer a third or fourth below, always on a note of the chord
                 below = []
                 for beat, length, midi in notes:

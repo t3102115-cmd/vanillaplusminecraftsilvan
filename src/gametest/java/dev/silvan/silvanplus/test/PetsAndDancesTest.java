@@ -41,6 +41,7 @@ public class PetsAndDancesTest implements FabricClientGameTest {
 			return;
 		}
 
+		DanceManager.spontaneousChance = 0.0F;
 		TestWorldSave save;
 		try (TestSingleplayerContext game = context.worldBuilder().create()) {
 			game.getServer().runCommand("gamerule minecraft:spawn_mobs false");
@@ -186,6 +187,7 @@ public class PetsAndDancesTest implements FabricClientGameTest {
 		check("music stopped", !context.computeOnClient(DanceMusic::isPlaying));
 		int spontaneous = on(game, player -> {
 			Mob pet = pets(player).getFirst();
+			DanceManager.spontaneousChance = DanceManager.SPONTANEOUS_CHANCE;
 			int count = 0;
 			for (int second = 0; second < 100_000; second++) {
 				DanceManager.maybeDance(player.level(), pet);
@@ -193,9 +195,19 @@ public class PetsAndDancesTest implements FabricClientGameTest {
 				DanceManager.stop(pet);
 			}
 
+			DanceManager.spontaneousChance = 0.0F;
 			return count;
 		});
 		check("pets dance by themselves in about 1% of all seconds: " + spontaneous + " of 100000", spontaneous > 850 && spontaneous < 1150);
+		game.getServer().runCommand("execute as @a run dance robot pets");
+		context.waitTicks(10);
+		check("pets dance without their owner", on(game, player -> !isDancing(player) && pets(player).stream().allMatch(PetsAndDancesTest::isDancing)));
+		on(game, player -> {
+			player.setLastHurtByMob(spawn(player, EntityTypes.HUSK, 9, 0));
+			return null;
+		});
+		context.waitTicks(5);
+		check("pets stop dancing when their owner is attacked", on(game, player -> pets(player).stream().noneMatch(PetsAndDancesTest::isDancing)));
 		check("camera is back in first person", context.computeOnClient(client -> client.options.getCameraType().isFirstPerson()));
 		game.getServer().runCommand("kill @e[type=!player]");
 	}

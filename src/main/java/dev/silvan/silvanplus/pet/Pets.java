@@ -90,6 +90,12 @@ public final class Pets {
 		return id == null ? null : mob.level().getPlayerByUUID(id);
 	}
 
+	/** Not told to stay or sit. */
+	public static boolean wantsToFollow(final Mob mob) {
+		PetData data = data(mob);
+		return data != null ? !data.staying() : mob instanceof TamableAnimal animal && !animal.isOrderedToSit();
+	}
+
 	/** Pets only ever attack what their owner's fight justifies, no matter what the vanilla AI fancies. */
 	public static boolean forbidsAttack(final Mob mob, final LivingEntity target) {
 		UUID owner = ownerId(mob);

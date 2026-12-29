@@ -215,6 +215,60 @@
 			}
 		]
 	},
+	"dance.67": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/67"
+			}
+		]
+	},
+	"dance.sigma": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/sigma"
+			}
+		]
+	},
+	"dance.mewing": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/mewing"
+			}
+		]
+	},
+	"dance.aura_farm": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/aura_farm"
+			}
+		]
+	},
+	"dance.jackpot": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/jackpot"
+			}
+		]
+	},
+	"dance.ballerina": {
+		"category": "record",
+		"subtitle": "subtitles.silvanplus.dance",
+		"sounds": [
+			{
+				"name": "silvanplus:dance/ballerina"
+			}
+		]
+	},
 	"dance.paw_pop": {
 		"category": "record",
 		"subtitle": "subtitles.silvanplus.dance",
